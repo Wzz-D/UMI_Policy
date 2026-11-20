@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+reports/
+/checkpoints/
+/sim_scenes/
+/dp_runs/
+.env
+.env.*
+.venv/
+*.pt
+*.pth
+*.safetensors
+*.mcap
+*.npz
