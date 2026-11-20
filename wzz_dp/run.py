@@ -8,18 +8,23 @@ import os
 from pathlib import Path
 import random
 import subprocess
+import sys
 import tempfile
+
+# Preserve the direct CLI used by the published model cards.
+if __name__ == '__main__' and not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 os.environ.setdefault('CUBLAS_WORKSPACE_CONFIG', ':4096:8')
 import numpy as np
 import torch
 from torch.utils.data import DataLoader, default_collate
 
-from data import CACHE, RELEASE, SCHEMA, TASKS, Dataset
-from action_targets import MODES, fit_targets
-from policy import UPSTREAM, WEIGHTS, WEIGHT_SHA, Policy
+from wzz_dp.data import CACHE, RELEASE, SCHEMA, TASKS, Dataset
+from wzz_dp.action_targets import MODES, fit_targets
+from wzz_dp.policy import UPSTREAM, WEIGHTS, WEIGHT_SHA, Policy
 
-ROOT = Path('/root/Wzz/dp_runs')
+from wzz_dp.paths import RUNS as ROOT
 
 
 def atomic_save(value, path):

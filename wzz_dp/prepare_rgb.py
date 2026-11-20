@@ -11,8 +11,7 @@ import sys
 import tempfile
 import zipfile
 
-RELEASE = Path('/root/Wzz/datasets/review_r55_bimanual_v2')
-CACHE = Path('/root/Wzz/dp_runs/cache')
+from wzz_dp.paths import CACHE, RELEASE, raw_session
 TASKS = ('pick_and_place', 'paper_rubbing', 'screw_turning', 'bottle_opening')
 SIDES = ('left', 'right')
 
@@ -94,7 +93,7 @@ def main():
                 cid, frame = value['image']
                 needs[cid][side].add(frame)
         for cid, needed in needs.items():
-            src = Path(doc['source_dir']) / cid.split('__')[-1] / 'data.mcap'
+            src = raw_session(doc) / cid.split('__')[-1] / 'data.mcap'
             jobs.append((args.release, cache, src, doc['hashes'][cid], needed))
     print(f'{args.task}: {len(jobs)} chunks', flush=True)
     with concurrent.futures.ProcessPoolExecutor(args.workers) as pool:

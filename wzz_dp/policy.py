@@ -7,16 +7,15 @@ import sys
 import timm
 from timm.models.vision_transformer import checkpoint_filter_fn
 import torch
-from action_targets import MODES, transform
+from wzz_dp.action_targets import MODES, transform
 from torch import nn
 import torch.nn.functional as F
 from diffusers import DDIMScheduler
 
-UPSTREAM = Path(os.environ.get('UMIFT_ROOT', '/root/Wzz/UMI-FT'))
+from wzz_dp.paths import UPSTREAM, WEIGHTS
 sys.path.insert(0, str(UPSTREAM/'PyriteML'))
 from diffusion_policy.model.diffusion.conditional_unet1d import ConditionalUnet1D
 
-WEIGHTS = Path('/root/Wzz/dp_runs/weights/vit-b32.bin')
 WEIGHT_SHA = 'bd41409c7f2bb021cd96142f3a490caa78494cf4ec7f245d916bc33641a80d09'
 
 

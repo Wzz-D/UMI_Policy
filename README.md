@@ -6,18 +6,19 @@ Pretrained policies are available for `pick_and_place`, `paper_rubbing`, and `sc
 
 ## Train on the R55 server
 
-The launcher expects this checkout at `/root/Wzz/gripper-dp`, the upstream UMI-FT checkout at `/root/Wzz/UMI-FT`, and the reviewed R55 v2 data, raw recordings, and v1 audit on the server. It uses the existing CUDA Docker image, local dependency wheels, and CLIP ViT-B/32 weights. See [the launcher](wzz_dp/dp.sh) for the mounts and image.
+Run these commands from the checkout root on a Linux host with NVIDIA Docker. Set `UMI_IMAGE` to your CUDA training image. By default the checkout, UMI-FT, reviewed datasets, and run storage are siblings in the same workspace. To use another location, set `UMI_WORKSPACE` or override individual paths. [Workspace layout and configuration](docs/setup.md)
 
 ```bash
-cd /root/Wzz/gripper-dp/wzz_dp
-bash dp.sh setup
-bash dp.sh prepare pick_and_place
-run=/root/Wzz/dp_runs/pick_and_place_retrain
-bash dp.sh train --task pick_and_place --rolling --output "$run"
-bash dp.sh evaluate --task pick_and_place --checkpoint "$run/step-30000.pt" --output "$run/eval"
+export UMI_IMAGE=your-cuda-training-image
+source scripts/runtime.sh
+bash scripts/dp.sh setup
+bash scripts/dp.sh prepare pick_and_place
+run="$UMI_RUNS/pick_and_place_retrain"
+bash scripts/dp.sh train --task pick_and_place --rolling --output "$run"
+bash scripts/dp.sh evaluate --task pick_and_place --checkpoint "$run/step-30000.pt" --output "$run/eval"
 ```
 
-The pick-and-place preset uses batch size 12, a policy learning rate of `4e-4`, a vision learning rate of `1e-5`, and 30,000 updates on a 40,000-step schedule. It learns joint and ADC changes from the latest observation and adds those values back at inference. Task defaults are in [tasks.json](wzz_dp/tasks.json). To reproduce the released paper-rubbing or screw-turning configuration, use [the task baseline runner](wzz_dp/task_baseline.py).
+The pick-and-place preset uses batch size 12, a policy learning rate of `4e-4`, a vision learning rate of `1e-5`, and 30,000 updates on a 40,000-step schedule. It learns joint and ADC changes from the latest observation and adds those values back at inference. Task defaults are in [tasks.json](wzz_dp/tasks.json). To reproduce the released paper-rubbing or screw-turning configuration, use [the task baseline runner](wzz_dp/experiments/baselines/task_baseline.py).
 
 ## Predict from an observation
 
@@ -25,10 +26,10 @@ Download the matching EMA checkpoint from the model repository. From the same di
 
 ```bash
 task=pick_and_place
-bash dp.sh predict --task "$task" \
-  --checkpoint "/root/Wzz/gripper-dp/checkpoints/$task/${task}_joint_adc_delta_ema_30k_seed42.pt" \
-  --observation /root/Wzz/dp_runs/observation.npz \
-  --output /root/Wzz/dp_runs/prediction
+bash scripts/dp.sh predict --task "$task" \
+  --checkpoint "./checkpoints/$task/${task}_joint_adc_delta_ema_30k_seed42.pt" \
+  --observation "$UMI_RUNS/observation.npz" \
+  --output "$UMI_RUNS/prediction"
 ```
 
 | NPZ key | Shape | Contents |
@@ -42,5 +43,6 @@ The result is written to `prediction/predict.json`. Evaluation reports translati
 ## Repository guide
 
 - [Policy](wzz_dp/policy.py), [data adapter](wzz_dp/data.py), and [training and inference CLI](wzz_dp/run.py)
-- [Dataset review guide](docs/data-review.md) and [v2 release tools](v2/)
-- [Detailed experiment notes](wzz_dp/README.md) and [audit tests](tests/)
+- [Training and experiment launchers](scripts/) and [experiment modules](wzz_dp/experiments/)
+- [Dataset review guide](docs/data-review.md) and [v2 release tools](tools/release_v2/)
+- [Detailed experiment notes](docs/experiments.md) and [audit tests](tests/)

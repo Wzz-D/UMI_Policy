@@ -12,9 +12,9 @@ import torch
 import zipfile
 from torch.utils.data import default_collate
 
-from data import AUDIT, CACHE, RELEASE, SIDES, TASKS, Dataset, fit, read
-from policy import Policy, WEIGHTS
-from run import ROOT, context, optimizer, to_device
+from wzz_dp.data import AUDIT, CACHE, RELEASE, SIDES, TASKS, Dataset, fit, read
+from wzz_dp.policy import Policy, WEIGHTS
+from wzz_dp.run import ROOT, context, optimizer, to_device
 
 
 @functools.lru_cache(2)

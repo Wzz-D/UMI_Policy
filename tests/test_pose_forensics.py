@@ -1,7 +1,7 @@
 import sys
 import unittest
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0,str(Path(__file__).resolve().parents[1] / "tools" / "review"))
 from pose_forensics import decode_frame
 
 class DecoderEvidenceTest(unittest.TestCase):

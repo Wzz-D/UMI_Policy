@@ -6,10 +6,10 @@ from statistics import mean
 import numpy as np
 import torch
 from torch.utils.data import default_collate
-from data import Dataset
-from action_targets import CHANNELS, COMBINED, MODES, components, fit_targets, transform
-from policy import Normalizer
-from sweep_score import ROOT, FINAL_SEEDS, checked_score, write
+from wzz_dp.data import Dataset
+from wzz_dp.action_targets import CHANNELS, COMBINED, MODES, components, fit_targets, transform
+from wzz_dp.policy import Normalizer
+from wzz_dp.experiments.sweep.sweep_score import ROOT, FINAL_SEEDS, checked_score, write
 
 
 def verify(mode,out):

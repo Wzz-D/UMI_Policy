@@ -1,6 +1,6 @@
 """Action representations at the policy boundary. Dataset labels stay in physical units."""
 import numpy as np
-from data import fit
+from wzz_dp.data import fit
 
 CHANNELS = {'joint_delta': [9, 10, 22, 23], 'adc_delta': [11, 12, 24, 25]}
 COMBINED = 'joint_adc_delta'

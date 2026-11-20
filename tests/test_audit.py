@@ -2,7 +2,7 @@ import unittest
 import sys
 import tempfile,struct,json,ctypes.util
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools" / "review"))
 from audit import runs, previous, pose_transform, rotation_distance, group_split,mcap
 from enrich import packet_index
 from validate import validate_review

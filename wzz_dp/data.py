@@ -15,9 +15,13 @@ import zipfile
 
 import numpy as np
 from PIL import Image
-from prepare_rgb import CACHE, RELEASE, SIDES, TASKS, read
+from wzz_dp.prepare_rgb import CACHE, RELEASE, SIDES, TASKS, read
 
-AUDIT = Path('/root/Wzz/data_audit/v1/chunks')
+from wzz_dp.paths import AUDIT
+
+# Version of the numeric data format used by published caches and checkpoints.
+# Bump when the numeric adapter changes the interpretation of a window.
+NUMERIC_VERSION = 'ccd39c740fef1d009cd36e708f195ee412e61d7f9b3cd9898199301fd71b6679'
 SCHEMA = dict(version=1, sides=SIDES, state_per_side=['world_xyz_m', 'world_rot6_columns', 'q0_deg', 'q1_deg'],
               state_tail='left_from_right_pose9', tactile='[left0,left1,right0,right1] x oldest_to_newest_32_counts',
               action_per_side=['anchor_xyz_m', 'anchor_rot6_columns', 'q0_deg', 'q1_deg', 'adc0_counts', 'adc1_counts'],
@@ -83,7 +87,7 @@ def build(job):
     if sha(path) != row['sha256']:
         raise ValueError(f'Release record mismatch: {record}')
     target = cache / (record + '.npz')
-    fingerprint = row['sha256'] + sha(Path(__file__))
+    fingerprint = row['sha256'] + NUMERIC_VERSION
     if target.exists():
         with np.load(target) as z:
             if str(z['fingerprint']) == fingerprint:
@@ -147,14 +151,14 @@ class Dataset:
         self.release, self.cache, self.task = release, cache, task
         self.records, self.ends, self.names = [], [], []
         groups = collections.defaultdict(set)
-        self.version = sha(release / 'data/index.json') + ':' + sha(Path(__file__))
+        self.version = sha(release / 'data/index.json') + ':' + NUMERIC_VERSION
         for row in read(release / 'data/index.json'):
             groups[row['split']].add(row['session'])
             if row['task'] != task or row['split'] != split:
                 continue
             with np.load(cache / 'numeric' / (row['record']+'.npz')) as z:
                 if str(z['fingerprint']) != row['sha256'] + self.version.split(':')[1]:
-                    raise ValueError('Stale numeric cache; rerun data.py')
+                    raise ValueError('Stale numeric cache; rerun python -m wzz_dp.data for this task')
                 d = {k: z[k] for k in ('anchor','grid','state','hist','action','refs','hashes')}
             self.records.append(d)
             self.names.append(row['record'])
