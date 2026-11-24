@@ -2,7 +2,20 @@ __pycache__/
 *.pyc
 reports/
 /checkpoints/
-/sim_scenes/
+/sim_scenes/**/results/
+/sim_scenes/**/*.log
+/sim_scenes/**/*.tgz
+/sim_scenes/**/*.mp4
+/sim_scenes/**/MUJOCO_LOG.TXT
+/control/hexfellow/.pytest_cache/
+/control/hexfellow/configs/local/
+/control/hexfellow/build/
+/control/hexfellow/runs/*
+!/control/hexfellow/runs/actuated_grippers_2dof/
+/control/hexfellow/runs/actuated_grippers_2dof/*
+!/control/hexfellow/runs/actuated_grippers_2dof/actuated.xml
+*.egg-info/
+*.so
 /dp_runs/
 .env
 .env.*
@@ -12,3 +25,4 @@ reports/
 *.safetensors
 *.mcap
 *.npz
+!/sim_scenes/cap_policy/collision/*.npz

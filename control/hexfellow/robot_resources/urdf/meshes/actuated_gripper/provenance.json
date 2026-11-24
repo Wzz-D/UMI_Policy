@@ -1,0 +1,50 @@
+{
+  "robot_commit": "9ba8ea5f0aa7115a9d2f9b905c8a456904f92dd9",
+  "robot_source": "maver_x4_gp80_zed_40deg.urdf",
+  "input_sha256": {
+    "Actuated Gripper URDF Ready.urdf": "2c5eab0ce90662c72f314f3701d8cbc54109a1d34a29103c1891652279da9380",
+    "Actuated Gripper URDF Ready.STL": "71eda59e0c6d6c287bcbfc3671928b81d99fe2aecdf8156635bedd251b1e0cc1",
+    "Actuated Gripper URDF Ready.SLDASM": "df87fc5fd7ef68b78808b47cbb3b95c628c64f918eaf2032b83b50c827866952"
+  },
+  "method": "The supplied millimetre assembly STL was registered to the matching SolidWorks assembly. Connected shells were assigned to four URDF links using part matches and jaw-side location. Link-local meshes use metres and a 0.48 mm vertex-clustering grid. Movable joint origins, axes and inertials come from the supplied URDF.",
+  "source_triangles": 984050,
+  "output_meshes": {
+    "base_link.stl": {
+      "sha256": "bb920eda8f7e7898d435f610fc8deb72d8c36c9ee293585777c5f0d7c4bf5c29",
+      "triangles": 42084
+    },
+    "finger1_link.stl": {
+      "sha256": "d8ae60d6d84eec8e828a4b815532de00f8653111b1e61b3c47f0b4812829c1cf",
+      "triangles": 27056
+    },
+    "finger2_link.stl": {
+      "sha256": "8de18047af57d1d6b59f66b10234acacb655b3114613145fb89b50ca8bedd189",
+      "triangles": 22634
+    },
+    "middle_link.stl": {
+      "sha256": "0eba9864a41f9ecdc48f7b8755fd476c9eebbdb97dbbfb670300b6c0539bdeaa",
+      "triangles": 97428
+    }
+  },
+  "mount_method": "Both wrist frames use the GP80 +Z approach axis. At the supplied open pose the fingertip midpoint is centered on this axis and the projected mean pivot-to-tip direction is parallel to it. Roll uses the GP80 Y opening axis. A schematic right-angle adapter bridges the wrist to the lateral ring.",
+  "mounts": {
+    "left": {
+      "xyz": "-0.007935734466 0.04236079812 0.07827903465",
+      "rpy": "3.141592654 0.09393007793 1.570796327"
+    },
+    "right": {
+      "xyz": "-0.007935734466 0.04236079812 0.07827903465",
+      "rpy": "3.141592654 0.09393007793 1.570796327"
+    }
+  },
+  "preview": "Kinematic motion in MuJoCo. Joint 0 stays at zero. Joints 1 and 2 sweep opposite angles up to 0.27 radians per finger. Motion and mounting are for visualization, without hardware travel, collision or force calibration.",
+  "adapter": {
+    "type": "simulation-only fixed right-angle bracket",
+    "plate_thickness_m": 0.004,
+    "ring_face_center_in_wrist_m": [
+      -0.04314297170937033,
+      0.009074577544705004,
+      0.024000016982454644
+    ]
+  }
+}

@@ -1,0 +1,431 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="pick_and_place">
+  <compiler angle="radian" meshdir="../assets" texturedir="../assets" />
+  <option timestep="0.002" integrator="implicitfast" iterations="65" cone="elliptic" />
+  <default>
+    <geom solref=".006 1" solimp=".9 .98 .001" friction=".85 .003 .0001" condim="4" />
+  </default>
+  <visual>
+    <map znear="0.001" zfar="8" />
+    <global offwidth="720" offheight="540" />
+    <headlight ambient=".30 .30 .30" diffuse=".38 .38 .38" />
+  </visual>
+  <asset>
+    <material name="ivory" rgba=".91 .92 .90 1" specular="0.26" shininess="0.65" />
+    <material name="steel" rgba=".47 .52 .51 1" specular="0.8" shininess="0.65" />
+    <material name="ply" rgba=".79 .66 .45 1" specular="0.1" shininess="0.65" />
+    <material name="lid" rgba=".91 .94 .94 1" specular="0.35" shininess="0.65" />
+    <material name="plastic" rgba=".70 .86 .90 .23" specular="0.9" shininess="0.65" />
+    <material name="rib" rgba=".78 .85 .84 .30" specular="0.67" shininess="0.65" />
+    <texture name="roomlight" type="skybox" builtin="gradient" rgb1=".84 .86 .85" rgb2=".56 .57 .55" width="128" height="768" />
+    <texture name="desktex" type="2d" file="pick_and_place_table.png" />
+    <material name="desk" texture="desktex" texrepeat="3 2" texuniform="false" specular="0.13" />
+    <texture name="padprinttex" type="2d" file="pad.png" />
+    <material name="padprint" texture="padprinttex" texrepeat="1 1" texuniform="false" specular="0.13" />
+    <texture name="printtex" type="2d" file="board.png" />
+    <material name="print" texture="printtex" texrepeat="1 1" texuniform="false" specular="0.13" />
+    <mesh name="printmesh" file="board_face.obj" scale="0.25164818 0.14924859 0.001" />
+    <mesh name="glyph0" file="digit0.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision0_00" file="collision0_00.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision0_01" file="collision0_01.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision0_02" file="collision0_02.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision0_03" file="collision0_03.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision0_04" file="collision0_04.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision0_05" file="collision0_05.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision0_06" file="collision0_06.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision0_07" file="collision0_07.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision0_08" file="collision0_08.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision0_09" file="collision0_09.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision0_10" file="collision0_10.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision0_11" file="collision0_11.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision0_12" file="collision0_12.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision0_13" file="collision0_13.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision0_14" file="collision0_14.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="glyph1" file="digit1.obj" scale="0.027637662 0.052675972 0.008" />
+    <mesh name="collision1_00" file="collision1_00.obj" scale="0.027637662 0.052675972 0.008" />
+    <mesh name="collision1_01" file="collision1_01.obj" scale="0.027637662 0.052675972 0.008" />
+    <mesh name="collision1_02" file="collision1_02.obj" scale="0.027637662 0.052675972 0.008" />
+    <mesh name="collision1_03" file="collision1_03.obj" scale="0.027637662 0.052675972 0.008" />
+    <mesh name="collision1_04" file="collision1_04.obj" scale="0.027637662 0.052675972 0.008" />
+    <mesh name="glyph2" file="digit2.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision2_00" file="collision2_00.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision2_01" file="collision2_01.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision2_02" file="collision2_02.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision2_03" file="collision2_03.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision2_04" file="collision2_04.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision2_05" file="collision2_05.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision2_06" file="collision2_06.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision2_07" file="collision2_07.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision2_08" file="collision2_08.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="glyph3" file="digit3.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision3_00" file="collision3_00.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision3_01" file="collision3_01.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision3_02" file="collision3_02.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision3_03" file="collision3_03.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision3_04" file="collision3_04.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision3_05" file="collision3_05.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision3_06" file="collision3_06.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision3_07" file="collision3_07.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision3_08" file="collision3_08.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision3_09" file="collision3_09.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision3_10" file="collision3_10.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision3_11" file="collision3_11.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision3_12" file="collision3_12.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="glyph4" file="digit4.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision4_00" file="collision4_00.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision4_01" file="collision4_01.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision4_02" file="collision4_02.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision4_03" file="collision4_03.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision4_04" file="collision4_04.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision4_05" file="collision4_05.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision4_06" file="collision4_06.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision4_07" file="collision4_07.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision4_08" file="collision4_08.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="glyph5" file="digit5.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision5_00" file="collision5_00.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision5_01" file="collision5_01.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision5_02" file="collision5_02.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision5_03" file="collision5_03.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision5_04" file="collision5_04.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision5_05" file="collision5_05.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision5_06" file="collision5_06.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision5_07" file="collision5_07.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision5_08" file="collision5_08.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision5_09" file="collision5_09.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision5_10" file="collision5_10.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision5_11" file="collision5_11.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision5_12" file="collision5_12.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="glyph6" file="digit6.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision6_00" file="collision6_00.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision6_01" file="collision6_01.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision6_02" file="collision6_02.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision6_03" file="collision6_03.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision6_04" file="collision6_04.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision6_05" file="collision6_05.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision6_06" file="collision6_06.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision6_07" file="collision6_07.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision6_08" file="collision6_08.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision6_09" file="collision6_09.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision6_10" file="collision6_10.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision6_11" file="collision6_11.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision6_12" file="collision6_12.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision6_13" file="collision6_13.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="glyph7" file="digit7.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision7_00" file="collision7_00.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision7_01" file="collision7_01.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision7_02" file="collision7_02.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="glyph8" file="digit8.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision8_00" file="collision8_00.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision8_01" file="collision8_01.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision8_02" file="collision8_02.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision8_03" file="collision8_03.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision8_04" file="collision8_04.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision8_05" file="collision8_05.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision8_06" file="collision8_06.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision8_07" file="collision8_07.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision8_08" file="collision8_08.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision8_09" file="collision8_09.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision8_10" file="collision8_10.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision8_11" file="collision8_11.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision8_12" file="collision8_12.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision8_13" file="collision8_13.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="glyph9" file="digit9.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision9_00" file="collision9_00.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision9_01" file="collision9_01.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision9_02" file="collision9_02.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision9_03" file="collision9_03.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision9_04" file="collision9_04.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision9_05" file="collision9_05.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision9_06" file="collision9_06.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision9_07" file="collision9_07.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision9_08" file="collision9_08.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision9_09" file="collision9_09.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision9_10" file="collision9_10.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision9_11" file="collision9_11.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision9_12" file="collision9_12.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision9_13" file="collision9_13.obj" scale="0.037819958 0.052675972 0.008" />
+    <mesh name="collision9_14" file="collision9_14.obj" scale="0.037819958 0.052675972 0.008" />
+  </asset>
+  <worldbody>
+    <light pos="-.6 -.45 1.5" dir=".3 .25 -1" diffuse=".43 .43 .41" castshadow="true" />
+    <light pos=".55 .35 1.1" dir="-.3 -.3 -1" diffuse=".20 .20 .21" castshadow="false" />
+    <geom name="table" type="box" pos="0 0 -.025" size=".62 .44 .025" material="desk" contype="1" conaffinity="15" />
+    <geom name="floor" type="plane" pos="0 0 -.74" size="2 2 .05" rgba=".40 .41 .41 1" />
+    <geom name="back_wall" type="box" contype="0" conaffinity="0" group="1" mass="0" pos="0 .50 .40" size="1 .019 .80" rgba=".89 .89 .86 1" />
+    <camera name="overview" pos=".31 -.51 .44" xyaxes=".86 .51 0 -.27 .45 .85" />
+    <body name="board" pos="0 0 .0045">
+      <freejoint name="board_free" />
+      <inertial mass="0.13" diaginertia="0.00027 0.00066 0.00091" pos="0 0 0" />
+      <geom name="board_solid" type="box" size="0.12582409 0.074624293 0.004" material="ply" contype="2" conaffinity="15" />
+      <geom name="number_print" type="mesh" contype="0" conaffinity="0" group="1" mass="0" mesh="printmesh" pos="0 0 .00415" material="print" />
+      <site name="mark0" pos="-0.096974251 0.033766648 0.0042" size="0.001" group="4" />
+      <site name="mark1" pos="-0.048487125 0.033766648 0.0042" size="0.001" group="4" />
+      <site name="mark2" pos="0 0.033766648 0.0042" size="0.001" group="4" />
+      <site name="mark3" pos="0.048487125 0.033766648 0.0042" size="0.001" group="4" />
+      <site name="mark4" pos="0.096974251 0.033766648 0.0042" size="0.001" group="4" />
+      <site name="mark5" pos="-0.096974251 -0.033766648 0.0042" size="0.001" group="4" />
+      <site name="mark6" pos="-0.048487125 -0.033766648 0.0042" size="0.001" group="4" />
+      <site name="mark7" pos="0 -0.033766648 0.0042" size="0.001" group="4" />
+      <site name="mark8" pos="0.048487125 -0.033766648 0.0042" size="0.001" group="4" />
+      <site name="mark9" pos="0.096974251 -0.033766648 0.0042" size="0.001" group="4" />
+    </body>
+    <body name="digit0" pos="-0.10897425 0.16876665 0.005">
+      <freejoint name="digit0_free" />
+      <inertial mass="0.006" diaginertia="1.1e-06 6.5e-07 1.5e-06" pos="0 0 0" />
+      <geom name="digit0_color" type="mesh" contype="0" conaffinity="0" group="1" mass="0" mesh="glyph0" rgba="0.87058824 0.34509804 0.3372549 1" />
+      <geom name="collision0_00" type="mesh" group="3" rgba="0 0 0 0" mesh="collision0_00" contype="4" conaffinity="15" />
+      <geom name="collision0_01" type="mesh" group="3" rgba="0 0 0 0" mesh="collision0_01" contype="4" conaffinity="15" />
+      <geom name="collision0_02" type="mesh" group="3" rgba="0 0 0 0" mesh="collision0_02" contype="4" conaffinity="15" />
+      <geom name="collision0_03" type="mesh" group="3" rgba="0 0 0 0" mesh="collision0_03" contype="4" conaffinity="15" />
+      <geom name="collision0_04" type="mesh" group="3" rgba="0 0 0 0" mesh="collision0_04" contype="4" conaffinity="15" />
+      <geom name="collision0_05" type="mesh" group="3" rgba="0 0 0 0" mesh="collision0_05" contype="4" conaffinity="15" />
+      <geom name="collision0_06" type="mesh" group="3" rgba="0 0 0 0" mesh="collision0_06" contype="4" conaffinity="15" />
+      <geom name="collision0_07" type="mesh" group="3" rgba="0 0 0 0" mesh="collision0_07" contype="4" conaffinity="15" />
+      <geom name="collision0_08" type="mesh" group="3" rgba="0 0 0 0" mesh="collision0_08" contype="4" conaffinity="15" />
+      <geom name="collision0_09" type="mesh" group="3" rgba="0 0 0 0" mesh="collision0_09" contype="4" conaffinity="15" />
+      <geom name="collision0_10" type="mesh" group="3" rgba="0 0 0 0" mesh="collision0_10" contype="4" conaffinity="15" />
+      <geom name="collision0_11" type="mesh" group="3" rgba="0 0 0 0" mesh="collision0_11" contype="4" conaffinity="15" />
+      <geom name="collision0_12" type="mesh" group="3" rgba="0 0 0 0" mesh="collision0_12" contype="4" conaffinity="15" />
+      <geom name="collision0_13" type="mesh" group="3" rgba="0 0 0 0" mesh="collision0_13" contype="4" conaffinity="15" />
+      <geom name="collision0_14" type="mesh" group="3" rgba="0 0 0 0" mesh="collision0_14" contype="4" conaffinity="15" />
+    </body>
+    <body name="digit1" pos="-0.034487125 0.16876665 0.005">
+      <freejoint name="digit1_free" />
+      <inertial mass="0.006" diaginertia="1.1e-06 6.5e-07 1.5e-06" pos="0 0 0" />
+      <geom name="digit1_color" type="mesh" contype="0" conaffinity="0" group="1" mass="0" mesh="glyph1" rgba="0.96862745 0.62352941 0.31372549 1" />
+      <geom name="collision1_00" type="mesh" group="3" rgba="0 0 0 0" mesh="collision1_00" contype="4" conaffinity="15" />
+      <geom name="collision1_01" type="mesh" group="3" rgba="0 0 0 0" mesh="collision1_01" contype="4" conaffinity="15" />
+      <geom name="collision1_02" type="mesh" group="3" rgba="0 0 0 0" mesh="collision1_02" contype="4" conaffinity="15" />
+      <geom name="collision1_03" type="mesh" group="3" rgba="0 0 0 0" mesh="collision1_03" contype="4" conaffinity="15" />
+      <geom name="collision1_04" type="mesh" group="3" rgba="0 0 0 0" mesh="collision1_04" contype="4" conaffinity="15" />
+    </body>
+    <body name="digit2" pos="-0.012 0.16876665 0.005">
+      <freejoint name="digit2_free" />
+      <inertial mass="0.006" diaginertia="1.1e-06 6.5e-07 1.5e-06" pos="0 0 0" />
+      <geom name="digit2_color" type="mesh" contype="0" conaffinity="0" group="1" mass="0" mesh="glyph2" rgba="0.97647059 0.70196078 0.3372549 1" />
+      <geom name="collision2_00" type="mesh" group="3" rgba="0 0 0 0" mesh="collision2_00" contype="4" conaffinity="15" />
+      <geom name="collision2_01" type="mesh" group="3" rgba="0 0 0 0" mesh="collision2_01" contype="4" conaffinity="15" />
+      <geom name="collision2_02" type="mesh" group="3" rgba="0 0 0 0" mesh="collision2_02" contype="4" conaffinity="15" />
+      <geom name="collision2_03" type="mesh" group="3" rgba="0 0 0 0" mesh="collision2_03" contype="4" conaffinity="15" />
+      <geom name="collision2_04" type="mesh" group="3" rgba="0 0 0 0" mesh="collision2_04" contype="4" conaffinity="15" />
+      <geom name="collision2_05" type="mesh" group="3" rgba="0 0 0 0" mesh="collision2_05" contype="4" conaffinity="15" />
+      <geom name="collision2_06" type="mesh" group="3" rgba="0 0 0 0" mesh="collision2_06" contype="4" conaffinity="15" />
+      <geom name="collision2_07" type="mesh" group="3" rgba="0 0 0 0" mesh="collision2_07" contype="4" conaffinity="15" />
+      <geom name="collision2_08" type="mesh" group="3" rgba="0 0 0 0" mesh="collision2_08" contype="4" conaffinity="15" />
+    </body>
+    <body name="digit3" pos="0.062487125 0.16876665 0.005">
+      <freejoint name="digit3_free" />
+      <inertial mass="0.006" diaginertia="1.1e-06 6.5e-07 1.5e-06" pos="0 0 0" />
+      <geom name="digit3_color" type="mesh" contype="0" conaffinity="0" group="1" mass="0" mesh="glyph3" rgba="0.9372549 0.8745098 0.38039216 1" />
+      <geom name="collision3_00" type="mesh" group="3" rgba="0 0 0 0" mesh="collision3_00" contype="4" conaffinity="15" />
+      <geom name="collision3_01" type="mesh" group="3" rgba="0 0 0 0" mesh="collision3_01" contype="4" conaffinity="15" />
+      <geom name="collision3_02" type="mesh" group="3" rgba="0 0 0 0" mesh="collision3_02" contype="4" conaffinity="15" />
+      <geom name="collision3_03" type="mesh" group="3" rgba="0 0 0 0" mesh="collision3_03" contype="4" conaffinity="15" />
+      <geom name="collision3_04" type="mesh" group="3" rgba="0 0 0 0" mesh="collision3_04" contype="4" conaffinity="15" />
+      <geom name="collision3_05" type="mesh" group="3" rgba="0 0 0 0" mesh="collision3_05" contype="4" conaffinity="15" />
+      <geom name="collision3_06" type="mesh" group="3" rgba="0 0 0 0" mesh="collision3_06" contype="4" conaffinity="15" />
+      <geom name="collision3_07" type="mesh" group="3" rgba="0 0 0 0" mesh="collision3_07" contype="4" conaffinity="15" />
+      <geom name="collision3_08" type="mesh" group="3" rgba="0 0 0 0" mesh="collision3_08" contype="4" conaffinity="15" />
+      <geom name="collision3_09" type="mesh" group="3" rgba="0 0 0 0" mesh="collision3_09" contype="4" conaffinity="15" />
+      <geom name="collision3_10" type="mesh" group="3" rgba="0 0 0 0" mesh="collision3_10" contype="4" conaffinity="15" />
+      <geom name="collision3_11" type="mesh" group="3" rgba="0 0 0 0" mesh="collision3_11" contype="4" conaffinity="15" />
+      <geom name="collision3_12" type="mesh" group="3" rgba="0 0 0 0" mesh="collision3_12" contype="4" conaffinity="15" />
+    </body>
+    <body name="digit4" pos="0.084974251 0.16876665 0.005">
+      <freejoint name="digit4_free" />
+      <inertial mass="0.006" diaginertia="1.1e-06 6.5e-07 1.5e-06" pos="0 0 0" />
+      <geom name="digit4_color" type="mesh" contype="0" conaffinity="0" group="1" mass="0" mesh="glyph4" rgba="0.56470588 0.79215686 0.22352941 1" />
+      <geom name="collision4_00" type="mesh" group="3" rgba="0 0 0 0" mesh="collision4_00" contype="4" conaffinity="15" />
+      <geom name="collision4_01" type="mesh" group="3" rgba="0 0 0 0" mesh="collision4_01" contype="4" conaffinity="15" />
+      <geom name="collision4_02" type="mesh" group="3" rgba="0 0 0 0" mesh="collision4_02" contype="4" conaffinity="15" />
+      <geom name="collision4_03" type="mesh" group="3" rgba="0 0 0 0" mesh="collision4_03" contype="4" conaffinity="15" />
+      <geom name="collision4_04" type="mesh" group="3" rgba="0 0 0 0" mesh="collision4_04" contype="4" conaffinity="15" />
+      <geom name="collision4_05" type="mesh" group="3" rgba="0 0 0 0" mesh="collision4_05" contype="4" conaffinity="15" />
+      <geom name="collision4_06" type="mesh" group="3" rgba="0 0 0 0" mesh="collision4_06" contype="4" conaffinity="15" />
+      <geom name="collision4_07" type="mesh" group="3" rgba="0 0 0 0" mesh="collision4_07" contype="4" conaffinity="15" />
+      <geom name="collision4_08" type="mesh" group="3" rgba="0 0 0 0" mesh="collision4_08" contype="4" conaffinity="15" />
+    </body>
+    <body name="digit5" pos="-0.082974251 -0.16876665 0.005">
+      <freejoint name="digit5_free" />
+      <inertial mass="0.006" diaginertia="1.1e-06 6.5e-07 1.5e-06" pos="0 0 0" />
+      <geom name="digit5_color" type="mesh" contype="0" conaffinity="0" group="1" mass="0" mesh="glyph5" rgba="0.96078431 0.60784314 0.72156863 1" />
+      <geom name="collision5_00" type="mesh" group="3" rgba="0 0 0 0" mesh="collision5_00" contype="4" conaffinity="15" />
+      <geom name="collision5_01" type="mesh" group="3" rgba="0 0 0 0" mesh="collision5_01" contype="4" conaffinity="15" />
+      <geom name="collision5_02" type="mesh" group="3" rgba="0 0 0 0" mesh="collision5_02" contype="4" conaffinity="15" />
+      <geom name="collision5_03" type="mesh" group="3" rgba="0 0 0 0" mesh="collision5_03" contype="4" conaffinity="15" />
+      <geom name="collision5_04" type="mesh" group="3" rgba="0 0 0 0" mesh="collision5_04" contype="4" conaffinity="15" />
+      <geom name="collision5_05" type="mesh" group="3" rgba="0 0 0 0" mesh="collision5_05" contype="4" conaffinity="15" />
+      <geom name="collision5_06" type="mesh" group="3" rgba="0 0 0 0" mesh="collision5_06" contype="4" conaffinity="15" />
+      <geom name="collision5_07" type="mesh" group="3" rgba="0 0 0 0" mesh="collision5_07" contype="4" conaffinity="15" />
+      <geom name="collision5_08" type="mesh" group="3" rgba="0 0 0 0" mesh="collision5_08" contype="4" conaffinity="15" />
+      <geom name="collision5_09" type="mesh" group="3" rgba="0 0 0 0" mesh="collision5_09" contype="4" conaffinity="15" />
+      <geom name="collision5_10" type="mesh" group="3" rgba="0 0 0 0" mesh="collision5_10" contype="4" conaffinity="15" />
+      <geom name="collision5_11" type="mesh" group="3" rgba="0 0 0 0" mesh="collision5_11" contype="4" conaffinity="15" />
+      <geom name="collision5_12" type="mesh" group="3" rgba="0 0 0 0" mesh="collision5_12" contype="4" conaffinity="15" />
+    </body>
+    <body name="digit6" pos="-0.060487125 -0.16876665 0.005">
+      <freejoint name="digit6_free" />
+      <inertial mass="0.006" diaginertia="1.1e-06 6.5e-07 1.5e-06" pos="0 0 0" />
+      <geom name="digit6_color" type="mesh" contype="0" conaffinity="0" group="1" mass="0" mesh="glyph6" rgba="0.59215686 0.38823529 0.51764706 1" />
+      <geom name="collision6_00" type="mesh" group="3" rgba="0 0 0 0" mesh="collision6_00" contype="4" conaffinity="15" />
+      <geom name="collision6_01" type="mesh" group="3" rgba="0 0 0 0" mesh="collision6_01" contype="4" conaffinity="15" />
+      <geom name="collision6_02" type="mesh" group="3" rgba="0 0 0 0" mesh="collision6_02" contype="4" conaffinity="15" />
+      <geom name="collision6_03" type="mesh" group="3" rgba="0 0 0 0" mesh="collision6_03" contype="4" conaffinity="15" />
+      <geom name="collision6_04" type="mesh" group="3" rgba="0 0 0 0" mesh="collision6_04" contype="4" conaffinity="15" />
+      <geom name="collision6_05" type="mesh" group="3" rgba="0 0 0 0" mesh="collision6_05" contype="4" conaffinity="15" />
+      <geom name="collision6_06" type="mesh" group="3" rgba="0 0 0 0" mesh="collision6_06" contype="4" conaffinity="15" />
+      <geom name="collision6_07" type="mesh" group="3" rgba="0 0 0 0" mesh="collision6_07" contype="4" conaffinity="15" />
+      <geom name="collision6_08" type="mesh" group="3" rgba="0 0 0 0" mesh="collision6_08" contype="4" conaffinity="15" />
+      <geom name="collision6_09" type="mesh" group="3" rgba="0 0 0 0" mesh="collision6_09" contype="4" conaffinity="15" />
+      <geom name="collision6_10" type="mesh" group="3" rgba="0 0 0 0" mesh="collision6_10" contype="4" conaffinity="15" />
+      <geom name="collision6_11" type="mesh" group="3" rgba="0 0 0 0" mesh="collision6_11" contype="4" conaffinity="15" />
+      <geom name="collision6_12" type="mesh" group="3" rgba="0 0 0 0" mesh="collision6_12" contype="4" conaffinity="15" />
+      <geom name="collision6_13" type="mesh" group="3" rgba="0 0 0 0" mesh="collision6_13" contype="4" conaffinity="15" />
+    </body>
+    <body name="digit7" pos="0.014 -0.16876665 0.005">
+      <freejoint name="digit7_free" />
+      <inertial mass="0.006" diaginertia="1.1e-06 6.5e-07 1.5e-06" pos="0 0 0" />
+      <geom name="digit7_color" type="mesh" contype="0" conaffinity="0" group="1" mass="0" mesh="glyph7" rgba="0.18039216 0.61176471 0.61960784 1" />
+      <geom name="collision7_00" type="mesh" group="3" rgba="0 0 0 0" mesh="collision7_00" contype="4" conaffinity="15" />
+      <geom name="collision7_01" type="mesh" group="3" rgba="0 0 0 0" mesh="collision7_01" contype="4" conaffinity="15" />
+      <geom name="collision7_02" type="mesh" group="3" rgba="0 0 0 0" mesh="collision7_02" contype="4" conaffinity="15" />
+    </body>
+    <body name="digit8" pos="0.036487125 -0.16876665 0.005">
+      <freejoint name="digit8_free" />
+      <inertial mass="0.006" diaginertia="1.1e-06 6.5e-07 1.5e-06" pos="0 0 0" />
+      <geom name="digit8_color" type="mesh" contype="0" conaffinity="0" group="1" mass="0" mesh="glyph8" rgba="0.42352941 0.81960784 0.8 1" />
+      <geom name="collision8_00" type="mesh" group="3" rgba="0 0 0 0" mesh="collision8_00" contype="4" conaffinity="15" />
+      <geom name="collision8_01" type="mesh" group="3" rgba="0 0 0 0" mesh="collision8_01" contype="4" conaffinity="15" />
+      <geom name="collision8_02" type="mesh" group="3" rgba="0 0 0 0" mesh="collision8_02" contype="4" conaffinity="15" />
+      <geom name="collision8_03" type="mesh" group="3" rgba="0 0 0 0" mesh="collision8_03" contype="4" conaffinity="15" />
+      <geom name="collision8_04" type="mesh" group="3" rgba="0 0 0 0" mesh="collision8_04" contype="4" conaffinity="15" />
+      <geom name="collision8_05" type="mesh" group="3" rgba="0 0 0 0" mesh="collision8_05" contype="4" conaffinity="15" />
+      <geom name="collision8_06" type="mesh" group="3" rgba="0 0 0 0" mesh="collision8_06" contype="4" conaffinity="15" />
+      <geom name="collision8_07" type="mesh" group="3" rgba="0 0 0 0" mesh="collision8_07" contype="4" conaffinity="15" />
+      <geom name="collision8_08" type="mesh" group="3" rgba="0 0 0 0" mesh="collision8_08" contype="4" conaffinity="15" />
+      <geom name="collision8_09" type="mesh" group="3" rgba="0 0 0 0" mesh="collision8_09" contype="4" conaffinity="15" />
+      <geom name="collision8_10" type="mesh" group="3" rgba="0 0 0 0" mesh="collision8_10" contype="4" conaffinity="15" />
+      <geom name="collision8_11" type="mesh" group="3" rgba="0 0 0 0" mesh="collision8_11" contype="4" conaffinity="15" />
+      <geom name="collision8_12" type="mesh" group="3" rgba="0 0 0 0" mesh="collision8_12" contype="4" conaffinity="15" />
+      <geom name="collision8_13" type="mesh" group="3" rgba="0 0 0 0" mesh="collision8_13" contype="4" conaffinity="15" />
+    </body>
+    <body name="digit9" pos="0.11097425 -0.16876665 0.005">
+      <freejoint name="digit9_free" />
+      <inertial mass="0.006" diaginertia="1.1e-06 6.5e-07 1.5e-06" pos="0 0 0" />
+      <geom name="digit9_color" type="mesh" contype="0" conaffinity="0" group="1" mass="0" mesh="glyph9" rgba="0.46666667 0.71764706 0.28627451 1" />
+      <geom name="collision9_00" type="mesh" group="3" rgba="0 0 0 0" mesh="collision9_00" contype="4" conaffinity="15" />
+      <geom name="collision9_01" type="mesh" group="3" rgba="0 0 0 0" mesh="collision9_01" contype="4" conaffinity="15" />
+      <geom name="collision9_02" type="mesh" group="3" rgba="0 0 0 0" mesh="collision9_02" contype="4" conaffinity="15" />
+      <geom name="collision9_03" type="mesh" group="3" rgba="0 0 0 0" mesh="collision9_03" contype="4" conaffinity="15" />
+      <geom name="collision9_04" type="mesh" group="3" rgba="0 0 0 0" mesh="collision9_04" contype="4" conaffinity="15" />
+      <geom name="collision9_05" type="mesh" group="3" rgba="0 0 0 0" mesh="collision9_05" contype="4" conaffinity="15" />
+      <geom name="collision9_06" type="mesh" group="3" rgba="0 0 0 0" mesh="collision9_06" contype="4" conaffinity="15" />
+      <geom name="collision9_07" type="mesh" group="3" rgba="0 0 0 0" mesh="collision9_07" contype="4" conaffinity="15" />
+      <geom name="collision9_08" type="mesh" group="3" rgba="0 0 0 0" mesh="collision9_08" contype="4" conaffinity="15" />
+      <geom name="collision9_09" type="mesh" group="3" rgba="0 0 0 0" mesh="collision9_09" contype="4" conaffinity="15" />
+      <geom name="collision9_10" type="mesh" group="3" rgba="0 0 0 0" mesh="collision9_10" contype="4" conaffinity="15" />
+      <geom name="collision9_11" type="mesh" group="3" rgba="0 0 0 0" mesh="collision9_11" contype="4" conaffinity="15" />
+      <geom name="collision9_12" type="mesh" group="3" rgba="0 0 0 0" mesh="collision9_12" contype="4" conaffinity="15" />
+      <geom name="collision9_13" type="mesh" group="3" rgba="0 0 0 0" mesh="collision9_13" contype="4" conaffinity="15" />
+      <geom name="collision9_14" type="mesh" group="3" rgba="0 0 0 0" mesh="collision9_14" contype="4" conaffinity="15" />
+    </body>
+    <body name="left_target" mocap="true" pos="-0.14 -0.075 0.25" quat="0 1 0 0" />
+    <body name="left" pos="-0.14 -0.075 0.25" quat="0 1 0 0">
+      <freejoint name="left_wrist" />
+      <inertial mass="0.18" diaginertia="0.00016 0.00015 0.0002" pos="0 0 0" />
+      <camera name="left_rgb" pos="0 0 0" xyaxes="1 0 0 0 -1 0" fovy="140" />
+      <geom name="left_bridge" type="box" contype="0" conaffinity="0" group="1" mass="0" pos="-0.01788 0.0596 0.03576" size="0.05811 0.01341 0.02086" material="ivory" />
+      <geom name="left_housing" type="box" contype="0" conaffinity="0" group="1" mass="0" pos="-0.01788 0.07599 -0.01639" size="0.04768 0.02831 0.03874" material="ivory" />
+      <geom name="left_housing_contact" type="box" group="3" rgba="0 0 0 0" pos="-0.01788 0.07599 -0.01639" size="0.04619 0.02682 0.03725" contype="16" conaffinity="103" />
+      <geom name="left_bridge_contact" type="box" group="3" rgba="0 0 0 0" pos="-0.01788 0.0596 0.03576" size="0.05513 0.01192 0.01937" contype="16" conaffinity="103" />
+      <body name="left_f0" pos="-0.05066 0.05513 0.05215">
+        <joint name="left_f0_hinge" axis="0 1 0" range="-.88 .88" damping="0.018" armature=".00006" />
+        <inertial mass="0.016" diaginertia="8e-06 8e-06 3e-06" pos="0 -0.02533 0.04917" />
+        <geom name="left_f0_link" type="box" contype="0" conaffinity="0" group="1" mass="0" pos="0 -0.02086 0.03874" euler=".49 0 0" size="0.0149 0.009685 0.05066" material="ivory" />
+        <geom name="left_f0_shaft" type="capsule" group="3" rgba="0 0 0 0" fromto="0 0 0 0 -0.04172 0.07748" size="0.011175" contype="16" conaffinity="103" />
+        <geom name="left_f0_bolt" type="ellipsoid" contype="0" conaffinity="0" group="1" mass="0" pos="0 -0.033525 0.0298" size="0.007152 0.005364 0.007152" material="steel" />
+        <body name="left_f0_tip" pos="0 -0.05364 0.09387" euler=".27 0 0">
+          <geom name="left_f0_pad" type="box" size="0.01341 0.01043 0.01639" rgba=".08 .58 .78 1" friction="1.35 .004 .00015" contype="8" conaffinity="111" condim="4" />
+          <geom name="left_f0_face" type="box" contype="0" conaffinity="0" group="1" mass="0" pos="0 -0.008195 -0.00596" euler=".35 0 0" size="0.013708 0.003278 0.017433" material="padprint" />
+          <geom name="left_f0_dimple-0.004_-0.005" type="ellipsoid" contype="0" conaffinity="0" group="1" mass="0" pos="-0.00596 -0.010579 -0.00745" size="0.002533 0.000745 0.002384" rgba=".055 .26 .34 1" />
+          <geom name="left_f0_dimple-0.004_0.001" type="ellipsoid" contype="0" conaffinity="0" group="1" mass="0" pos="-0.00596 -0.010579 0.00149" size="0.002533 0.000745 0.002384" rgba=".055 .26 .34 1" />
+          <geom name="left_f0_dimple-0.004_0.007" type="ellipsoid" contype="0" conaffinity="0" group="1" mass="0" pos="-0.00596 -0.010579 0.01043" size="0.002533 0.000745 0.002384" rgba=".055 .26 .34 1" />
+          <geom name="left_f0_dimple0.003_-0.005" type="ellipsoid" contype="0" conaffinity="0" group="1" mass="0" pos="0.00447 -0.010579 -0.00745" size="0.002533 0.000745 0.002384" rgba=".055 .26 .34 1" />
+          <geom name="left_f0_dimple0.003_0.001" type="ellipsoid" contype="0" conaffinity="0" group="1" mass="0" pos="0.00447 -0.010579 0.00149" size="0.002533 0.000745 0.002384" rgba=".055 .26 .34 1" />
+          <geom name="left_f0_dimple0.003_0.007" type="ellipsoid" contype="0" conaffinity="0" group="1" mass="0" pos="0.00447 -0.010579 0.01043" size="0.002533 0.000745 0.002384" rgba=".055 .26 .34 1" />
+        </body>
+      </body>
+      <body name="left_f1" pos="0.0149 0.05513 0.05215">
+        <joint name="left_f1_hinge" axis="0 1 0" range="-.88 .88" damping="0.018" armature=".00006" />
+        <inertial mass="0.016" diaginertia="8e-06 8e-06 3e-06" pos="0 -0.02533 0.04917" />
+        <geom name="left_f1_link" type="box" contype="0" conaffinity="0" group="1" mass="0" pos="0 -0.02086 0.03874" euler=".49 0 0" size="0.0149 0.009685 0.05066" material="ivory" />
+        <geom name="left_f1_shaft" type="capsule" group="3" rgba="0 0 0 0" fromto="0 0 0 0 -0.04172 0.07748" size="0.011175" contype="16" conaffinity="103" />
+        <geom name="left_f1_bolt" type="ellipsoid" contype="0" conaffinity="0" group="1" mass="0" pos="0 -0.033525 0.0298" size="0.007152 0.005364 0.007152" material="steel" />
+        <body name="left_f1_tip" pos="0 -0.05364 0.09387" euler=".27 0 0">
+          <geom name="left_f1_pad" type="box" size="0.01341 0.01043 0.01639" rgba=".08 .58 .78 1" friction="1.35 .004 .00015" contype="8" conaffinity="111" condim="4" />
+          <geom name="left_f1_face" type="box" contype="0" conaffinity="0" group="1" mass="0" pos="0 -0.008195 -0.00596" euler=".35 0 0" size="0.013708 0.003278 0.017433" material="padprint" />
+          <geom name="left_f1_dimple-0.004_-0.005" type="ellipsoid" contype="0" conaffinity="0" group="1" mass="0" pos="-0.00596 -0.010579 -0.00745" size="0.002533 0.000745 0.002384" rgba=".055 .26 .34 1" />
+          <geom name="left_f1_dimple-0.004_0.001" type="ellipsoid" contype="0" conaffinity="0" group="1" mass="0" pos="-0.00596 -0.010579 0.00149" size="0.002533 0.000745 0.002384" rgba=".055 .26 .34 1" />
+          <geom name="left_f1_dimple-0.004_0.007" type="ellipsoid" contype="0" conaffinity="0" group="1" mass="0" pos="-0.00596 -0.010579 0.01043" size="0.002533 0.000745 0.002384" rgba=".055 .26 .34 1" />
+          <geom name="left_f1_dimple0.003_-0.005" type="ellipsoid" contype="0" conaffinity="0" group="1" mass="0" pos="0.00447 -0.010579 -0.00745" size="0.002533 0.000745 0.002384" rgba=".055 .26 .34 1" />
+          <geom name="left_f1_dimple0.003_0.001" type="ellipsoid" contype="0" conaffinity="0" group="1" mass="0" pos="0.00447 -0.010579 0.00149" size="0.002533 0.000745 0.002384" rgba=".055 .26 .34 1" />
+          <geom name="left_f1_dimple0.003_0.007" type="ellipsoid" contype="0" conaffinity="0" group="1" mass="0" pos="0.00447 -0.010579 0.01043" size="0.002533 0.000745 0.002384" rgba=".055 .26 .34 1" />
+        </body>
+      </body>
+    </body>
+    <body name="right_target" mocap="true" pos="0.14 -0.075 0.25" quat="0 1 0 0" />
+    <body name="right" pos="0.14 -0.075 0.25" quat="0 1 0 0">
+      <freejoint name="right_wrist" />
+      <inertial mass="0.18" diaginertia="0.00016 0.00015 0.0002" pos="0 0 0" />
+      <camera name="right_rgb" pos="0 0 0" xyaxes="1 0 0 0 -1 0" fovy="140" />
+      <geom name="right_bridge" type="box" contype="0" conaffinity="0" group="1" mass="0" pos="-0.01728 0.0576 0.03456" size="0.05616 0.01296 0.02016" material="ivory" />
+      <geom name="right_housing" type="box" contype="0" conaffinity="0" group="1" mass="0" pos="-0.01728 0.07344 -0.01584" size="0.04608 0.02736 0.03744" material="ivory" />
+      <geom name="right_housing_contact" type="box" group="3" rgba="0 0 0 0" pos="-0.01728 0.07344 -0.01584" size="0.04464 0.02592 0.036" contype="32" conaffinity="31" />
+      <geom name="right_bridge_contact" type="box" group="3" rgba="0 0 0 0" pos="-0.01728 0.0576 0.03456" size="0.05328 0.01152 0.01872" contype="32" conaffinity="31" />
+      <body name="right_f0" pos="-0.04896 0.05328 0.0504">
+        <joint name="right_f0_hinge" axis="0 1 0" range="-.88 .88" damping="0.018" armature=".00006" />
+        <inertial mass="0.016" diaginertia="8e-06 8e-06 3e-06" pos="0 -0.02448 0.04752" />
+        <geom name="right_f0_link" type="box" contype="0" conaffinity="0" group="1" mass="0" pos="0 -0.02016 0.03744" euler=".49 0 0" size="0.0144 0.00936 0.04896" material="ivory" />
+        <geom name="right_f0_shaft" type="capsule" group="3" rgba="0 0 0 0" fromto="0 0 0 0 -0.04032 0.07488" size="0.0108" contype="32" conaffinity="31" />
+        <geom name="right_f0_bolt" type="ellipsoid" contype="0" conaffinity="0" group="1" mass="0" pos="0 -0.0324 0.0288" size="0.006912 0.005184 0.006912" material="steel" />
+        <body name="right_f0_tip" pos="0 -0.05184 0.09072" euler=".27 0 0">
+          <geom name="right_f0_pad" type="box" size="0.01296 0.01008 0.01584" rgba=".08 .58 .78 1" friction="1.35 .004 .00015" contype="64" conaffinity="95" condim="4" />
+          <geom name="right_f0_face" type="box" contype="0" conaffinity="0" group="1" mass="0" pos="0 -0.00792 -0.00576" euler=".35 0 0" size="0.013248 0.003168 0.016848" material="padprint" />
+          <geom name="right_f0_dimple-0.004_-0.005" type="ellipsoid" contype="0" conaffinity="0" group="1" mass="0" pos="-0.00576 -0.010224 -0.0072" size="0.002448 0.00072 0.002304" rgba=".055 .26 .34 1" />
+          <geom name="right_f0_dimple-0.004_0.001" type="ellipsoid" contype="0" conaffinity="0" group="1" mass="0" pos="-0.00576 -0.010224 0.00144" size="0.002448 0.00072 0.002304" rgba=".055 .26 .34 1" />
+          <geom name="right_f0_dimple-0.004_0.007" type="ellipsoid" contype="0" conaffinity="0" group="1" mass="0" pos="-0.00576 -0.010224 0.01008" size="0.002448 0.00072 0.002304" rgba=".055 .26 .34 1" />
+          <geom name="right_f0_dimple0.003_-0.005" type="ellipsoid" contype="0" conaffinity="0" group="1" mass="0" pos="0.00432 -0.010224 -0.0072" size="0.002448 0.00072 0.002304" rgba=".055 .26 .34 1" />
+          <geom name="right_f0_dimple0.003_0.001" type="ellipsoid" contype="0" conaffinity="0" group="1" mass="0" pos="0.00432 -0.010224 0.00144" size="0.002448 0.00072 0.002304" rgba=".055 .26 .34 1" />
+          <geom name="right_f0_dimple0.003_0.007" type="ellipsoid" contype="0" conaffinity="0" group="1" mass="0" pos="0.00432 -0.010224 0.01008" size="0.002448 0.00072 0.002304" rgba=".055 .26 .34 1" />
+        </body>
+      </body>
+      <body name="right_f1" pos="0.0144 0.05328 0.0504">
+        <joint name="right_f1_hinge" axis="0 1 0" range="-.88 .88" damping="0.018" armature=".00006" />
+        <inertial mass="0.016" diaginertia="8e-06 8e-06 3e-06" pos="0 -0.02448 0.04752" />
+        <geom name="right_f1_link" type="box" contype="0" conaffinity="0" group="1" mass="0" pos="0 -0.02016 0.03744" euler=".49 0 0" size="0.0144 0.00936 0.04896" material="ivory" />
+        <geom name="right_f1_shaft" type="capsule" group="3" rgba="0 0 0 0" fromto="0 0 0 0 -0.04032 0.07488" size="0.0108" contype="32" conaffinity="31" />
+        <geom name="right_f1_bolt" type="ellipsoid" contype="0" conaffinity="0" group="1" mass="0" pos="0 -0.0324 0.0288" size="0.006912 0.005184 0.006912" material="steel" />
+        <body name="right_f1_tip" pos="0 -0.05184 0.09072" euler=".27 0 0">
+          <geom name="right_f1_pad" type="box" size="0.01296 0.01008 0.01584" rgba=".08 .58 .78 1" friction="1.35 .004 .00015" contype="64" conaffinity="95" condim="4" />
+          <geom name="right_f1_face" type="box" contype="0" conaffinity="0" group="1" mass="0" pos="0 -0.00792 -0.00576" euler=".35 0 0" size="0.013248 0.003168 0.016848" material="padprint" />
+          <geom name="right_f1_dimple-0.004_-0.005" type="ellipsoid" contype="0" conaffinity="0" group="1" mass="0" pos="-0.00576 -0.010224 -0.0072" size="0.002448 0.00072 0.002304" rgba=".055 .26 .34 1" />
+          <geom name="right_f1_dimple-0.004_0.001" type="ellipsoid" contype="0" conaffinity="0" group="1" mass="0" pos="-0.00576 -0.010224 0.00144" size="0.002448 0.00072 0.002304" rgba=".055 .26 .34 1" />
+          <geom name="right_f1_dimple-0.004_0.007" type="ellipsoid" contype="0" conaffinity="0" group="1" mass="0" pos="-0.00576 -0.010224 0.01008" size="0.002448 0.00072 0.002304" rgba=".055 .26 .34 1" />
+          <geom name="right_f1_dimple0.003_-0.005" type="ellipsoid" contype="0" conaffinity="0" group="1" mass="0" pos="0.00432 -0.010224 -0.0072" size="0.002448 0.00072 0.002304" rgba=".055 .26 .34 1" />
+          <geom name="right_f1_dimple0.003_0.001" type="ellipsoid" contype="0" conaffinity="0" group="1" mass="0" pos="0.00432 -0.010224 0.00144" size="0.002448 0.00072 0.002304" rgba=".055 .26 .34 1" />
+          <geom name="right_f1_dimple0.003_0.007" type="ellipsoid" contype="0" conaffinity="0" group="1" mass="0" pos="0.00432 -0.010224 0.01008" size="0.002448 0.00072 0.002304" rgba=".055 .26 .34 1" />
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <equality>
+    <weld name="left_servo" body1="left_target" body2="left" solref=".005 1" solimp=".96 .995 .0005" torquescale=".25" />
+    <weld name="right_servo" body1="right_target" body2="right" solref=".005 1" solimp=".96 .995 .0005" torquescale=".25" />
+  </equality>
+  <actuator>
+    <position name="left_f0_command" joint="left_f0_hinge" kp="2.4" kv="0.04" ctrlrange="-.88 .88" forcerange="-.28 .28" />
+    <position name="left_f1_command" joint="left_f1_hinge" kp="2.4" kv="0.04" ctrlrange="-.88 .88" forcerange="-.28 .28" />
+    <position name="right_f0_command" joint="right_f0_hinge" kp="2.4" kv="0.04" ctrlrange="-.88 .88" forcerange="-.28 .28" />
+    <position name="right_f1_command" joint="right_f1_hinge" kp="2.4" kv="0.04" ctrlrange="-.88 .88" forcerange="-.28 .28" />
+  </actuator>
+</mujoco>

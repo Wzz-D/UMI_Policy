@@ -4,6 +4,8 @@ A bimanual diffusion policy for two 2-DoF grippers. The policy uses RGB from bot
 
 Pretrained policies are available for `pick_and_place`, `paper_rubbing`, and `screw_turning`. The data pipeline also supports `bottle_opening`. [Checkpoints and validation results on Hugging Face](https://huggingface.co/wangzizhuo/UMI_Policy)
 
+The calibrated bottle-cap release adds `cap_open_newton` and `cap_close_newton`. They take four signed fingertip histories in newtons and return absolute force predictions in newtons. Each task has a core-success and an expanded training configuration. [Newton data and experiment commands](tools/cap_newton/README.md)
+
 ## Train on the R55 server
 
 Run these commands from the checkout root on a Linux host with NVIDIA Docker. Set `UMI_IMAGE` to your CUDA training image. By default the checkout, UMI-FT, reviewed datasets, and run storage are siblings in the same workspace. To use another location, set `UMI_WORKSPACE` or override individual paths. [Workspace layout and configuration](docs/setup.md)
@@ -43,6 +45,8 @@ The result is written to `prediction/predict.json`. Evaluation reports translati
 ## Repository guide
 
 - [Policy](wzz_dp/policy.py), [data adapter](wzz_dp/data.py), and [training and inference CLI](wzz_dp/run.py)
+- [Hexfellow controller](control/hexfellow/src/hexfellow_deploy/control/umi_ik.py), [IK solver](control/hexfellow/src/hexfellow_deploy/robotics/control/ik_core.py), and [robot models](control/hexfellow/robot_resources/urdf/)
+- [MuJoCo scenes](sim_scenes/scenes/) and [checkpoint-to-IK bottle-cap simulation](sim_scenes/cap_policy/README.md)
 - [Training and experiment launchers](scripts/) and [experiment modules](wzz_dp/experiments/)
 - [Dataset review guide](docs/data-review.md) and [v2 release tools](tools/release_v2/)
 - [Detailed experiment notes](docs/experiments.md) and [audit tests](tests/)

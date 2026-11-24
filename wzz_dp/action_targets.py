@@ -4,13 +4,13 @@ from wzz_dp.data import fit
 
 CHANNELS = {'joint_delta': [9, 10, 22, 23], 'adc_delta': [11, 12, 24, 25]}
 COMBINED = 'joint_adc_delta'
-MODES = ('absolute', *CHANNELS, COMBINED)
+MODES = ('absolute', *CHANNELS, COMBINED, 'joint_force_delta')
 
 
 def components(mode):
     if mode == 'absolute':
         return ()
-    if mode == COMBINED:
+    if mode in (COMBINED, 'joint_force_delta'):
         return tuple(CHANNELS)
     if mode not in CHANNELS:
         raise ValueError(mode)

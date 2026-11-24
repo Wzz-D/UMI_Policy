@@ -7,5 +7,11 @@
   },
   "paper_rubbing": {"steps": 20000, "batch": 12},
   "screw_turning": {"steps": 20000, "batch": 12},
-  "bottle_opening": {"steps": 20000, "batch": 12}
+  "bottle_opening": {"steps": 20000, "batch": 12},
+  "cap_open_newton": {
+    "steps":40000,"stop_after":30000,"batch":12,"policy_lr":0.0004,"vision_lr":0.00001,"joint_loss_weight":1,
+    "prediction_type":"sample","action_target":"joint_force_delta",
+    "default_checkpoint":"../checkpoints/cap_open_newton/cap_open_newton_first4x3_ema_5000_seed42.pt"
+  },
+  "cap_close_newton": {"steps":40000,"stop_after":30000,"batch":12,"policy_lr":0.0004,"vision_lr":0.00001,"joint_loss_weight":1,"prediction_type":"sample","action_target":"joint_force_delta"}
 }
