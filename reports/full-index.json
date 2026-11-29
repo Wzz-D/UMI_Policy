@@ -1,0 +1,22 @@
+{
+  "sessions": 926,
+  "windows": 447652,
+  "frames": 1774368,
+  "independent_pose_windows": 2778,
+  "max_position_m": 3.211600300839932e-08,
+  "max_rotation_deg": 2.951088039505118e-06,
+  "matching_reference_files": {
+    "index.json": "7ac2c263187d23407896a1061cfa22711c5a8a44de7b5cca4438abe62b3aeeef",
+    "train_stats.json": "a738e6f7ec5dfbde97d8f4a8d6022a8911aeb0afa34b0add080b0b2a3eab6ac4"
+  },
+  "native_preflight_windows": {
+    "UMI005/20261121T200656Z": {
+      "core": 1,
+      "expanded": 73
+    },
+    "UMI005/20261122T192103Z": {
+      "core": 137,
+      "expanded": 198
+    }
+  }
+}

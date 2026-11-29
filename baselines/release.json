@@ -1,0 +1,118 @@
+{
+  "version": "newton-caps-paper-v1",
+  "remote_root": "/mnt/local_data/Wzz/new-runs/newton-caps-paper-v1-8Cdtmptj",
+  "scoped_sessions": 988,
+  "exported_sessions": 926,
+  "frames": 1774368,
+  "windows": 447652,
+  "per_task_split": {
+    "paper/train": {
+      "windows": 213343,
+      "sessions": 186,
+      "task_level_weak": 213343
+    },
+    "paper/test": {
+      "windows": 39090,
+      "sessions": 25,
+      "task_level_weak": 39090
+    },
+    "paper/validation": {
+      "windows": 30859,
+      "sessions": 18,
+      "task_level_weak": 30859
+    },
+    "open/validation": {
+      "windows": 4429,
+      "sessions": 42,
+      "confirmed_core": 4429
+    },
+    "close/validation": {
+      "windows": 5070,
+      "sessions": 40,
+      "confirmed_core": 5070
+    },
+    "open/train": {
+      "windows": 95431,
+      "sessions": 578,
+      "confirmed_core": 33919,
+      "supported_extension": 61512
+    },
+    "close/train": {
+      "windows": 51895,
+      "sessions": 284,
+      "confirmed_core": 33641,
+      "supported_extension": 18254
+    },
+    "open/test": {
+      "windows": 4044,
+      "sessions": 49,
+      "confirmed_core": 4044
+    },
+    "close/test": {
+      "windows": 3491,
+      "sessions": 37,
+      "confirmed_core": 3491
+    }
+  },
+  "acquisition_groups": {
+    "train": 170,
+    "validation": 21,
+    "test": 22
+  },
+  "held_sessions_by_reason": {
+    "empty-jaw force offset": 4,
+    "manual_force_holds": 3
+  },
+  "excluded_labels": {
+    "held": 10,
+    "open_coverage_below_80": 5,
+    "unconfirmed_or_heldout": 83
+  },
+  "checked_pose_windows": 2778,
+  "pose_max_m": 3.211600300839932e-08,
+  "pose_max_deg": 2.951088039505118e-06,
+  "golden_samples": [
+    "UMI005/20261121T200428Z",
+    "UMI005/20261122T192103Z"
+  ],
+  "exact_open_core_reference": true,
+  "verified_jpegs": 1774368,
+  "verified_archives": 926,
+  "exported_label_intervals": {
+    "paper_task_weak": 229,
+    "open_core": 432,
+    "close_core": 361
+  },
+  "independent_source_frames": 36,
+  "max_raw_rgb_mean_pixel_error": 0.0,
+  "max_source_force_error_N": 2.382161117253645e-07,
+  "max_source_joint_error_deg": 1.8891717203928238e-06,
+  "archives_reverified_after_final_write": 24,
+  "file_sha256": {
+    "index.json": "7ac2c263187d23407896a1061cfa22711c5a8a44de7b5cca4438abe62b3aeeef",
+    "split.json": "26ca9e1144839f73a55c912d6374c25324bba549ae20a2da5d30c334979b6c8c",
+    "train_stats.json": "a738e6f7ec5dfbde97d8f4a8d6022a8911aeb0afa34b0add080b0b2a3eab6ac4",
+    "plan.json": "a5abb084109e75def39c3f9d891148a4551a21fe2ef4e25361da8707494652e0",
+    "retrieval.json": "fa9994c2a374ccb545fffd5d8bc6be06a6fdfa21b74cb0a86c00e363b4780d0d",
+    "numeric_acceptance.json": "c7e96365831ec2a46af1cf6d93e93fc5e5e19f908119806348193478485f104a",
+    "spot_checks.json": "100f4cddbb0e957c87e275cbae7bcb85cba0866e0689419a4399a18fc8d223be",
+    "source_image_checks.json": "6085c9de59aea21b2e1876435ae8d564eadcf7bd34f1e8792deec31cd36dd670",
+    "dataset.py": "44d969d0a57cbffa6d9016e5e0e56e87dd4875f2c8103ea6bd4001255198769f",
+    "geometry.py": "379b11437765b857161a9dfbf3a85675e4c76b545bd758243c0812b7ea28bab6",
+    "export_numeric.py": "163382fbb77f76ae0c993d327889f201772d5a0d842ca7a2719169933234f9a0",
+    "export_rgb.py": "ca0ce0fd3799beadd151c5a3e17e93c7016ab3d056d8fcd539d2f709706ecd92",
+    "index_release.py": "e234f493c8175b5ab3816f65c88bdd8670e95f571c2189cb48a7da1e444ff96f",
+    "read_recording.py": "efb7e7f67ebd8212963a7645a1046ef98042b86f2f2fca5617db598ef8996629",
+    "plan.py": "ac71a3e82db8e3f3c0026d4b3ea7220dcad1b646519f2c81da48cadf891fa2b1",
+    "evaluate.py": "822663e2414166224d028acf4c48a041a3cf8d6b69df755d4621c3c4ec1756cc",
+    "scan_native.py": "bf4324fa404bcd0640a13ec647d6016146e720fe7e3c6c329735c0d04dfcba0b",
+    "source_open_preflight.json": "e1d8d0d80d490a838b9ba76f1d61e175250f57054d956aa285ba7cd700f77262",
+    "verify_images.py": "1e23c4bafbf35ebf15773193ca26e42792b52cd883654ea3608b3643d3ea665c",
+    "check_source_images.py": "1c9fdf8190c4263de87d03a824c1a754a267fa7b96b6f7b7fa40124af2547908",
+    "spot_checks.py": "35f2e89f5dc07aef69164112020e5ce8d2dd1808a21684e0e5e8155c975ac945",
+    "loader_smoke.json": "a9f910c023c063dcf02e772d35a3e97400514eab4a5a84787b732b3b6f345b46",
+    "README.md": "3b1c9a2d80d1a463eefe3fba3e2ba19b4bf290a4f4d474b4e22ca758f9153400",
+    "sessions.csv": "2b67eec114efaed9273c8ad58cc024a56c7bd18658c89967960688b16b2ad306"
+  },
+  "payload_bytes": 15013769835
+}

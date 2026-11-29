@@ -1,0 +1,13 @@
+{
+  "old_audit": "/mnt/local_data/Wzz/data/bottle_caps_20261121/audit",
+  "new_audit": "/mnt/local_data/Wzz/data/umi_increment_20261127/audit",
+  "catalog": "/mnt/local_data/Wzz/dp_runs/cap_newton/releases/umi_20261127",
+  "reference": "/mnt/local_data/Wzz/new-runs/newton-caps-paper-v1-8Cdtmptj",
+  "readonly_mounts": [
+    "/mnt/local_data/Wzz/data",
+    "/mnt/local_data/Wzz/dp_runs/cap_newton/releases/umi_20261127",
+    "/mnt/local_data/Wzz/new-runs/newton-caps-paper-v1-8Cdtmptj",
+    "/mnt/data/users/zizhuo_wang/Wzz/archive/018-20261126-01"
+  ],
+  "image": "sha256:dac37be233ee8ea96b2fc4ee94d1f6f0e5e065db949b141d7cd53bac88805053"
+}

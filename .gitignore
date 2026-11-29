@@ -1,0 +1,12 @@
+__pycache__/
+.ruff_cache/
+.pytest_cache/
+.venv/
+*.egg-info/
+build/
+dist/
+runs/
+*.mcap
+*.npz
+*.zip
+*.hevc
