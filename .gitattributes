@@ -1,5 +1,1 @@
-*.sh text eol=lf
-*.stl binary
-*.STL binary
-*.npz binary
-*.png binary
+* text=auto eol=lf

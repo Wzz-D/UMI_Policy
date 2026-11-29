@@ -1,52 +1,46 @@
 # UMI Policy
 
-A bimanual diffusion policy for two 2-DoF grippers. The policy uses RGB from both wrists, wrist poses, joint angles, and four fingertip ADC histories to predict 16 actions at 10 Hz. Each action contains 26 values. For each hand, it predicts a wrist pose relative to the latest observation, two absolute joint angles in degrees, and two fingertip readings in ADC counts.
+Train bimanual wrist-camera policies to open a bottle or separate the top sheet of a paper stack. The full-data models use a DINOv2 ViT-S/14 image encoder and a conditional 1D U-Net. The paper experiments compare diffusion with flow matching, with and without fingertip force.
 
-Pretrained policies are available for `pick_and_place`, `paper_rubbing`, and `screw_turning`. The data pipeline also supports `bottle_opening`. [Checkpoints and validation results on Hugging Face](https://huggingface.co/wangzizhuo/UMI_Policy)
+| To do this | Start here |
+| --- | --- |
+| Understand one training window, its coordinate frames, timestamps and labels | [Processing guide and worked example](https://github.com/Wzz-D/UMI_Policy/blob/9aaa8831a0cd24c44a0d653a6c3251bdbfa2b116/PROCESSING.md) |
+| Rebuild the Newton release from calibrated recordings | [Preprocessing branch](https://github.com/Wzz-D/UMI_Policy/tree/preprocess) |
+| Verify a checkout, read a real sample, then reproduce an experiment | [Reproduction guide](docs/reproduction.md) |
+| Inspect the paper model, training loop or action generation | [Training loop](training/paper_train.py) · [Shared model](training/newton_overfit.py) · [DDIM and flow matching](training/paper_generation.py) |
 
-The calibrated bottle-cap release adds `cap_open_newton` and `cap_close_newton`. They take four signed fingertip histories in newtons and return absolute force predictions in newtons. Each task has a core-success and an expanded training configuration. [Newton data and experiment commands](tools/cap_newton/README.md)
+## What the policy learns
 
-## Train on the R55 server
+A window contains a historical and a current RGB image from each wrist, both hands' poses and two gripper angles per hand. Each hand's pose history and predicted pose sequence use its own current hand frame. The observation also includes the right hand's pose in the left hand frame and the current encoder angles. Force-enabled policies receive 32 readings from each of four fingertip channels.
 
-Run these commands from the checkout root on a Linux host with NVIDIA Docker. Set `UMI_IMAGE` to your CUDA training image. By default the checkout, UMI-FT, reviewed datasets, and run storage are siblings in the same workspace. To use another location, set `UMI_WORKSPACE` or override individual paths. [Workspace layout and configuration](docs/setup.md)
+Each target contains 16 bimanual actions, 100 ms apart. The default starts at the current frame and ends at +1.5 s. For each hand, the target contains position (3), rotation (6), angle changes from the anchor (2) and, in force-enabled experiments, fingertip force in newtons (2). The resulting action shape is `16 × 26` with force or `16 × 22` without it. The action tensor in the preprocessing release always has 26 columns. The trainer selects the columns used by each experiment.
+
+| Experiment | Force input/output | First target | Generator | Global batch |
+| --- | --- | --- | --- | ---: |
+| Bottle opening, full data | Yes | Current | DDIM | 256 |
+| Paper A / FM-A | Yes | Current | DDIM / flow matching | 128 |
+| Paper C / FM-C | No | Current | DDIM / flow matching | 128 |
+| Paper B / D, historical ablation | Yes / no | +0.1 s | DDIM | 128 |
+
+The paper labels identify the task at recording level. They do not identify individual successful sheet removals. Offline prediction errors measure agreement with demonstrations. Physical task success requires robot trials.
+
+## Reproduce from a clean checkout
+
+Use Linux and Python 3.11 for training. These commands install the source dependencies from the exact revisions used here. Run them in the same shell.
 
 ```bash
-export UMI_IMAGE=your-cuda-training-image
-source scripts/runtime.sh
-bash scripts/dp.sh setup
-bash scripts/dp.sh prepare pick_and_place
-run="$UMI_RUNS/pick_and_place_retrain"
-bash scripts/dp.sh train --task pick_and_place --rolling --output "$run"
-bash scripts/dp.sh evaluate --task pick_and_place --checkpoint "$run/step-30000.pt" --output "$run/eval"
+git clone --branch main https://github.com/Wzz-D/UMI_Policy.git umi-policy
+git clone --branch preprocess https://github.com/Wzz-D/UMI_Policy.git umi-preprocess
+git -C umi-preprocess checkout --detach 9aaa8831a0cd24c44a0d653a6c3251bdbfa2b116
+git clone https://github.com/real-stanford/UMI-FT.git umi-ft
+git -C umi-ft checkout --detach 5e4196988149e9c147af74e01066aedc842269bc
+cd umi-policy
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install --index-url https://download.pytorch.org/whl/cu128 torch==2.9.1 torchvision==0.24.1
+python -m pip install -r requirements.txt -e ../umi-preprocess
+export PYTHONPATH="$(cd ../umi-ft/PyriteML && pwd)${PYTHONPATH:+:$PYTHONPATH}"
+python training/smoke_test.py
 ```
 
-The pick-and-place preset uses batch size 12, a policy learning rate of `4e-4`, a vision learning rate of `1e-5`, and 30,000 updates on a 40,000-step schedule. It learns joint and ADC changes from the latest observation and adds those values back at inference. Task defaults are in [tasks.json](wzz_dp/tasks.json). To reproduce the released paper-rubbing or screw-turning configuration, use [the task baseline runner](wzz_dp/experiments/baselines/task_baseline.py).
-
-## Predict from an observation
-
-Download the matching EMA checkpoint from the model repository. From the same directory, run the following command with input and output paths accessible to the container.
-
-```bash
-task=pick_and_place
-bash scripts/dp.sh predict --task "$task" \
-  --checkpoint "./checkpoints/$task/${task}_joint_adc_delta_ema_30k_seed42.pt" \
-  --observation "$UMI_RUNS/observation.npz" \
-  --output "$UMI_RUNS/prediction"
-```
-
-| NPZ key | Shape | Contents |
-|---|---|---|
-| `rgb` | `[2, 2, H, W, 3]` | Two observations 0.1 s apart, left and right RGB, uint8 |
-| `state` | `[2, 31]` | Both wrists and joint angles, plus the right wrist pose in the left wrist frame |
-| `hist` | `[4, 32]` | Raw ADC counts for left fingers 0/1 then right fingers 0/1, oldest sample first |
-
-The result is written to `prediction/predict.json`. Evaluation reports translation error in mm, rotation and joint errors in degrees, and per-finger ADC error in counts against a hold-current-state baseline.
-
-## Repository guide
-
-- [Policy](wzz_dp/policy.py), [data adapter](wzz_dp/data.py), and [training and inference CLI](wzz_dp/run.py)
-- [Hexfellow controller](control/hexfellow/src/hexfellow_deploy/control/umi_ik.py), [IK solver](control/hexfellow/src/hexfellow_deploy/robotics/control/ik_core.py), and [robot models](control/hexfellow/robot_resources/urdf/)
-- [MuJoCo scenes](sim_scenes/scenes/) and [checkpoint-to-IK bottle-cap simulation](sim_scenes/cap_policy/README.md)
-- [Training and experiment launchers](scripts/) and [experiment modules](wzz_dp/experiments/)
-- [Dataset review guide](docs/data-review.md) and [v2 release tools](tools/release_v2/)
-- [Detailed experiment notes](docs/experiments.md) and [audit tests](tests/)
+The CPU check exercises both action widths, the DDIM target and the flow integrator at 4, 8 and 16 calls. It needs no recordings, GPU or model weights. With the Newton release mounted, add `--data /data` to read one real window from each task. For GPU training, obtain the private release and the exact weights listed in the [reproduction guide](docs/reproduction.md). The guide also gives a Docker command for collaborators with access to the original 024 environment.

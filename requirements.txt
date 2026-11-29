@@ -1,0 +1,12 @@
+# Python 3.11.15 on the training host. Install the CUDA 12.8 PyTorch wheels
+# using the command in README.md before installing these packages.
+torch==2.9.1
+torchvision==0.24.1
+numpy==2.4.4
+scipy==1.17.1
+Pillow==12.2.0
+timm==1.0.22
+safetensors==0.5.3
+diffusers==0.35.2
+einops==0.8.1
+matplotlib==3.11.1
